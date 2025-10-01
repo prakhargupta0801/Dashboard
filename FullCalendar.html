@@ -1,0 +1,94 @@
+  <!DOCTYPE html>
+  <html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FullCalendar Tailwind UI</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FullCalendar CSS & JS -->
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+
+    <style>
+      /* Match striped background for extra days */
+      .fc-daygrid-day.fc-day-other {
+        background-image: repeating-linear-gradient(45deg,
+            #f9f9f9,
+            #f9f9f9 10px,
+            #fff 10px,
+            #fff 20px);
+      }
+
+      /* Custom event colors */
+      .fc-event {
+        border-radius: 4px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        padding: 2px 4px;
+      }
+
+      /* Override button styles */
+      .fc .fc-button {
+        background-color: lightgray;
+        border: none;
+      }
+
+      .fc .fc-button:hover {
+        background-color: lightgray;
+      }
+
+      .fc .fc-button-primary:not(:disabled).fc-button-active {
+        background-color: rgb(133, 133, 133);
+        border: none;
+      }
+
+      /* Today highlight */
+      .fc .fc-daygrid-day.fc-day-today {
+        background-color: #eef6ff;
+      }
+    </style>
+  </head>
+
+  <body class="bg-gray-50 flex justify-center items-center min-h-screen">
+
+    <div class="bg-white shadow rounded-lg p-6 w-full max-w-5xl">
+      <div id="calendar"></div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const calendarEl = document.getElementById("calendar");
+
+        const calendar = new FullCalendar.Calendar(calendarEl, {
+          initialView: "dayGridMonth",
+          headerToolbar: {
+            left: "prev,next today",
+            center: "title",
+            right: "dayGridMonth,timeGridWeek,timeGridDay,listWeek"
+          },
+          events: [
+            { title: "All Day Event", start: "2025-09-01", color: "#f6ad55" }, // orange
+            { title: "Surgery oncall", start: "2025-09-02", color: "#9f7aea" }, // purple
+            { title: "NextGen Expo 2019 - Product Release", start: "2025-09-03", color: "#3182ce" }, // blue
+            { title: "Dinner", start: "2025-09-11", color: "#805ad5" }, // violet
+            { title: "Hello World", start: "2025-09-12", color: "#fd3995" }, // violet
+            { title: "Repeating Event", start: "2025-09-08T16:00:00", color: "#ed64a6" }, // pink
+            { title: "Repeating Event", start: "2025-09-15T16:00:00", color: "#805ad5" },
+            { title: "Reporting", start: "2025-09-14T13:30:00", color: "#667eea", textColor: "#999" },
+            { title: "Birthday Party", start: "2025-09-19T07:00:00", color: "#6b46c1" },
+            { title: "Gotbootstrap Meet", start: "2025-09-28", color: "#3182ce" },
+            { title: "Gotbootstrap Meet", start: "2025-10-28", color: "#3182ce33" }
+          ]
+        });
+
+        calendar.render();
+      });
+    </script>
+    
+  </body>
+
+  </html>

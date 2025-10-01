@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Analytical Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+  <!-- Bootstrap Icons CSS (needed for <i class="bi bi-..."></i>) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+
+
+
+
+  <style>
+    body {
+      background: #f4f6f9;
+      font-family: "Segoe UI", Roboto, sans-serif;
+      padding-top: 50px;
+    }
+
+    .navbar {
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+      min-height: 40px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0062ff, #3a8dff);
+      border: none;
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #004ecc, #2f74e0);
+    }
+
+    .settings-btn {
+      font-size: 1.2rem;
+      line-height: 1;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      background: transparent;
+      transition: transform 0.2s ease;
+    }
+
+    .settings-btn:hover {
+      transform: rotate(45deg);
+    }
+
+    .settings-btn:focus,
+    .settings-btn:active {
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      background: transparent;
+    }
+
+    .panel-toolbar .btn-panel[data-action="panel-collapse"],
+    .panel-toolbar .btn-panel.js-panel-collapse {
+      background: #1dc9b7;
+      width: 16px;
+      max-width: 16px;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 50vh;
+
+    }
+
+    .panel-toolbar .btn-panel[data-action="panel-close"],
+    .panel-toolbar .btn-panel.js-panel-close {
+      background: #fd3995;
+      width: 16px;
+      max-width: 16px;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 50vh;
+    }
+
+    .analytics-graph-header .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.2rem;
+      height: 35px;
+    }
+
+    .analytics-graph-header .graph-card:not(:last-child) {
+      border-right: 1px solid #c9c9c9;
+      padding-right: 15px;
+    }
+
+    .analytics-graph-header .bar {
+      width: 4px;
+      background-color: #6c5ce7;
+    }
+
+    .analytics-graph-header p {
+      padding: 0;
+      margin: 0;
+      font-size: 10px;
+      color: gray;
+    }
+
+    .analytics-graph-header h5 {
+      color: #6c5ce7;
+      font-size: 16px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .analytics-graph-header .graph-card.green .bar {
+      background-color: #389b2d !important;
+    }
+
+    .analytics-graph-header .graph-card.green h5 {
+      color: #389b2d !important;
+    }
+
+    .analytics-graph-header .graph-card.red .bar {
+      background-color: #d44036 !important;
+    }
+
+    .analytics-graph-header .graph-card.red h5 {
+      color: #d44036 !important;
+    }
+
+    .sortable-grid .card-header h5 {
+      font-size: 16px;
+    }
+
+    .sortable-grid .card-header {
+      cursor: move;
+    }
+  </style>
+
+  <!-- Settings Modal -->
+  <style>
+    .modal-header {
+      /* background-image: linear-gradient(-60deg, #16a085 0%, #f4d03f 100%); */
+      background: linear-gradient(250deg, #3e93d6, #8a75aa);
+      border-radius: 0;
+      padding: 20px 15px;
+    }
+
+    .modal.right .modal-dialog {
+      position: fixed;
+      margin: auto;
+      width: 320px;
+      /* Adjust width as needed */
+      height: 100%;
+      -webkit-transform: translate3d(0%, 0, 0);
+      -ms-transform: translate3d(0%, 0, 0);
+      -o-transform: translate3d(0%, 0, 0);
+      transform: translate3d(0%, 0, 0);
+      right: 0;
+    }
+
+    .modal.right .modal-content {
+      height: 100%;
+      overflow-y: auto;
+      box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2);
+      border-radius: 0;
+      border: none;
+    }
+
+    .modal.right.fade .modal-dialog {
+      right: -320px;
+      /* Should match the width */
+      -webkit-transition: opacity 0.3s linear, right 0.3s ease-out;
+      -moz-transition: opacity 0.3s linear, right 0.3s ease-out;
+      -o-transition: opacity 0.3s linear, right 0.3s ease-out;
+      transition: opacity 0.3s linear, right 0.3s ease-out;
+    }
+
+    .modal.right.fade.show .modal-dialog {
+      right: 0;
+    }
+
+    .custom-close {
+      filter: invert(100%) grayscale(100%) brightness(200%);
+    }
+
+    .applayout-switch-section .form-check-input:checked {
+      background-color: #8a75aa;
+      border-color: #8a75aa;
+    }
+
+    .form-switch .form-check-input {
+      width: 2.5rem;
+      height: 1.2rem;
+    }
+
+
+    .applayout-switch-section .form-check-input:focus {
+      border-color: #8a75aa71;
+      outline: 0;
+      box-shadow: 0 0 0 .1rem #8a75aa71;
+    }
+
+    .applayout-switch-section .setting-item i {
+      font-size: 14px;
+      color: #000;
+      cursor: pointer;
+    }
+
+    .applayout-switch-section .setting-item h6 {
+      font-size: 14px;
+      color: #666666;
+    }
+
+    .applayout-switch-section .setting-item p {
+      padding: 0;
+      margin: 0;
+      font-size: 12px;
+      color: gray;
+    }
+  </style>
+
+
+</head>
+
+<body class="" style="background-color: #faf5fd;">
+
+  <!-- Header -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow" style="background-color: #886ab5;">
+    <div class="container-fluid">
+      <span class="navbar-brand" href="#">Analytical Dashboard</span>
+      <div class="d-flex">
+        <button class="btn settings-btn" data-bs-toggle="modal" data-bs-target="#settingsModal">
+          ⚙️
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- Dashboard -->
+  <div class="py-3">
+    <div id="dashboard" class="w-100 row g-3 px-2 px-lg-4">
+      <!-- Include SortableJS -->
+      <div class="analytics-graph-header d-flex justify-content-between align-items-center">
+        <h1></h1>
+        <div class="w-50 d-flex justify-content-end gap-3">
+          <div class="graph-card g-3 d-flex align-items-end">
+            <div>
+              <p>EXPENSES</p>
+              <h5>$47,000</h5>
+            </div>
+            <div class="bar-chart ps-3">
+              <div class="bar" style="height: 25%;"></div>
+              <div class="bar" style="height: 40%;"></div>
+              <div class="bar" style="height: 25%;"></div>
+              <div class="bar" style="height: 70%;"></div>
+              <div class="bar" style="height: 80%;"></div>
+              <div class="bar" style="height: 20%;"></div>
+              <div class="bar" style="height: 20%;"></div>
+              <div class="bar" style="height: 70%;"></div>
+              <div class="bar" style="height: 65%;"></div>
+              <div class="bar" style="height: 50%;"></div>
+            </div>
+          </div>
+
+          <div class="graph-card green g-3 d-flex align-items-end">
+            <div>
+              <p>EXPENSES</p>
+              <h5>$47,000</h5>
+            </div>
+            <div class="bar-chart ps-3">
+              <div class="bar" style="height: 25%;"></div>
+              <div class="bar" style="height: 40%;"></div>
+              <div class="bar" style="height: 25%;"></div>
+              <div class="bar" style="height: 70%;"></div>
+              <div class="bar" style="height: 80%;"></div>
+              <div class="bar" style="height: 20%;"></div>
+              <div class="bar" style="height: 20%;"></div>
+              <div class="bar" style="height: 70%;"></div>
+              <div class="bar" style="height: 65%;"></div>
+              <div class="bar" style="height: 50%;"></div>
+            </div>
+          </div>
+
+          <div class="graph-card g-3 red d-flex align-items-end">
+            <div>
+              <p>EXPENSES</p>
+              <h5>$47,000</h5>
+            </div>
+            <div class="bar-chart ps-3">
+              <div class="bar" style="height: 25%;"></div>
+              <div class="bar" style="height: 40%;"></div>
+              <div class="bar" style="height: 25%;"></div>
+              <div class="bar" style="height: 70%;"></div>
+              <div class="bar" style="height: 80%;"></div>
+              <div class="bar" style="height: 20%;"></div>
+              <div class="bar" style="height: 20%;"></div>
+              <div class="bar" style="height: 70%;"></div>
+              <div class="bar" style="height: 65%;"></div>
+              <div class="bar" style="height: 50%;"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Panel 1 -->
+      <div class="col-lg-4 sortable-grid">
+        <div id="panel-1" class="card shadow-sm">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Smart Chat 1</h5>
+            <div class="btn-toolbar d-flex align-items-center">
+              <button class="btn-panel hover-effect-dot mx-2 border-0" data-bs-toggle="collapse"
+                data-bs-target="#chatBody1"></button>
+              <button class="btn-panel hover-effect-dot border-0"></button>
+              <div class="dropdown ms-2">
+                <button class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown">
+                  <i class="bi bi-three-dots-vertical"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="#">Refresh</a></li>
+                  <li><a class="dropdown-item" href="#">Lock</a></li>
+                  <li>
+                    <hr class="dropdown-divider">
+                  </li>
+                  <li><a class="dropdown-item" href="#">Reset</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div id="chatBody1" class="collapse show" style="height:200px;"></div>
+        </div>
+      </div>
+
+      <!-- Panel 2 -->
+      <div class="col-lg-4 sortable-grid">
+        <div id="panel-2" class="card shadow-sm">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Smart Chat 2</h5>
+            <div class="btn-toolbar d-flex align-items-center">
+              <button class="btn-panel hover-effect-dot mx-2 border-0" data-bs-toggle="collapse"
+                data-bs-target="#chatBody2"></button>
+              <button class="btn-panel hover-effect-dot border-0"></button>
+              <div class="dropdown ms-2">
+                <button class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown">
+                  <i class="bi bi-three-dots-vertical"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="#">Refresh</a></li>
+                  <li><a class="dropdown-item" href="#">Lock</a></li>
+                  <li>
+                    <hr class="dropdown-divider">
+                  </li>
+                  <li><a class="dropdown-item" href="#">Reset</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div id="chatBody2" class="collapse show" style="height:200px;"></div>
+        </div>
+      </div>
+
+      <!-- Panel 3 -->
+      <div class="col-lg-4 sortable-grid">
+        <div id="panel-3" class="card shadow-sm">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Smart Chat 3</h5>
+            <div class="btn-toolbar d-flex align-items-center">
+              <button class="btn-panel hover-effect-dot mx-2 border-0" data-bs-toggle="collapse"
+                data-bs-target="#chatBody3"></button>
+              <button class="btn-panel hover-effect-dot border-0"></button>
+              <div class="dropdown ms-2">
+                <button class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown">
+                  <i class="bi bi-three-dots-vertical"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="#">Refresh</a></li>
+                  <li><a class="dropdown-item" href="#">Lock</a></li>
+                  <li>
+                    <hr class="dropdown-divider">
+                  </li>
+                  <li><a class="dropdown-item" href="#">Reset</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div id="chatBody3" class="collapse show" style="height:200px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal fade right" id="settingsModal" tabindex="-1" data-bs-backdrop="false">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title">Dashboard Settings</h6>
+          <button type="button" class="btn-close custom-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="applayout-switch-section px-2" id="settingsList">
+            <h6 style="font-size: 14px;">App Layout</h6>
+
+            <div class="setting-item d-flex justify-content-between align-items-center my-2" data-id="Navigation1">
+              <div>
+                <h6>Smart Chat 1</h6>
+              </div>
+              <div class="form-check form-switch m-0">
+                <input class="form-check-input" type="checkbox" checked>
+              </div>
+              <div class="d-flex flex-column align-items-center">
+                <p>Order</p>
+                <div class="d-flex align-items-center gap-2">
+                  <i class="bi bi-arrow-up-square move-up"></i>
+                  <i class="bi bi-arrow-down-square move-down"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="setting-item d-flex justify-content-between align-items-center my-2" data-id="Navigation2">
+              <div>
+                <h6>Smart Chat 2</h6>
+              </div>
+              <div class="form-check form-switch m-0">
+                <input class="form-check-input" type="checkbox" checked>
+              </div>
+              <div class="d-flex flex-column align-items-center">
+                <p>Order</p>
+                <div class="d-flex align-items-center gap-2">
+                  <i class="bi bi-arrow-up-square move-up"></i>
+                  <i class="bi bi-arrow-down-square move-down"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="setting-item d-flex justify-content-between align-items-center my-2" data-id="Navigation3">
+              <div>
+                <h6>Smart Chat 3</h6>
+              </div>
+              <div class="form-check form-switch m-0">
+                <input class="form-check-input" type="checkbox" checked>
+              </div>
+              <div class="d-flex flex-column align-items-center">
+                <p>Order</p>
+                <div class="d-flex align-items-center gap-2">
+                  <i class="bi bi-arrow-up-square move-up"></i>
+                  <i class="bi bi-arrow-down-square move-down"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="d-grid gap-2">
+          <button class="btn btn-primary m-2" type="button" onclick="saveSettings()">Save Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trigger Modal -->
+  <div class="text-center mb-4">
+    <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#settingsModal">
+      Open Settings
+    </button>
+  </div>
+
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const dashboard = document.getElementById("dashboard");
+      const container = document.getElementById("settingsList");
+
+      // === Restore saved settings from localStorage ===
+      const savedOrder = JSON.parse(localStorage.getItem("settingsOrder"));
+      const savedVisibility = JSON.parse(localStorage.getItem("settingsVisibility")) || {};
+
+      if (savedOrder) {
+        savedOrder.forEach(id => {
+          const setting = container.querySelector(`[data-id="${id}"]`);
+          const panel = document.getElementById(id.replace("Navigation", "panel-"));
+          if (setting) container.appendChild(setting);
+          if (panel) dashboard.appendChild(panel.parentElement);
+        });
+      }
+
+      // Apply saved visibility
+      [...container.querySelectorAll(".setting-item")].forEach(item => {
+        const id = item.dataset.id;
+        const checkbox = item.querySelector(".form-check-input");
+        const panel = document.getElementById(id.replace("Navigation", "panel-"));
+
+        if (savedVisibility[id] === false) {
+          if (panel) panel.parentElement.style.display = "none";
+          if (checkbox) checkbox.checked = false;
+        } else {
+          if (panel) panel.parentElement.style.display = "";
+          if (checkbox) checkbox.checked = true;
+        }
+      });
+
+      // === Handle up/down arrows ===
+      container.addEventListener("click", (e) => {
+        if (e.target.classList.contains("move-up") || e.target.classList.contains("move-down")) {
+          const item = e.target.closest(".setting-item");
+          if (!item) return;
+
+          if (e.target.classList.contains("move-up") && item.previousElementSibling) {
+            container.insertBefore(item, item.previousElementSibling);
+          }
+          if (e.target.classList.contains("move-down") && item.nextElementSibling) {
+            container.insertBefore(item.nextElementSibling, item);
+          }
+
+          // Immediately reorder dashboard too
+          syncDashboardWithSettings();
+        }
+      });
+
+      // === Handle toggle switches ===
+      container.addEventListener("change", (e) => {
+        if (e.target.classList.contains("form-check-input")) {
+          const item = e.target.closest(".setting-item");
+          const id = item.dataset.id;
+          const panel = document.getElementById(id.replace("Navigation", "panel-"));
+          if (panel) {
+            panel.parentElement.style.display = e.target.checked ? "" : "none";
+          }
+        }
+      });
+
+      // === Sync dashboard order with settings modal ===
+      function syncDashboardWithSettings() {
+        const order = [...container.querySelectorAll(".setting-item")].map(el => el.dataset.id);
+        order.forEach(id => {
+          const panel = document.getElementById(id.replace("Navigation", "panel-"));
+          if (panel) dashboard.appendChild(panel.parentElement);
+        });
+      }
+
+      // === Save button ===
+      window.saveSettings = function () {
+        const order = [...container.querySelectorAll(".setting-item")].map(el => el.dataset.id);
+
+        const visibility = {};
+        [...container.querySelectorAll(".setting-item")].forEach(item => {
+          const id = item.dataset.id;
+          const checkbox = item.querySelector(".form-check-input");
+          visibility[id] = checkbox ? checkbox.checked : true;
+        });
+
+        localStorage.setItem("settingsOrder", JSON.stringify(order));
+        localStorage.setItem("settingsVisibility", JSON.stringify(visibility));
+
+        alert("Settings saved!");
+      }
+    });
+  </script>
+
+
+
+
+
+</body>
+
+</html>

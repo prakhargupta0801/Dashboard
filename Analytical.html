@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Analytical Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+  <!-- Bootstrap Icons CSS (needed for <i class="bi bi-..."></i>) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-geo@3"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+  <!-- jVectorMap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/jvectormap-next@3.0.0/jquery-jvectormap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jvectormap-content/world-mill.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+
+  <style>
+    body {
+      background: #f4f6f9;
+      font-family: "Segoe UI", Roboto, sans-serif;
+      padding-top: 50px;
+    }
+
+
+    /* ===== Medium (default) ===== */
+    h1 {
+      font-size: 32px !important;
+    }
+
+    h2 {
+      font-size: 28px !important;
+    }
+
+    h3 {
+      font-size: 24px !important;
+    }
+
+    h4 {
+      font-size: 20px !important;
+    }
+
+    h5 {
+      font-size: 18px !important;
+    }
+
+    h6 {
+      font-size: 16px !important;
+    }
+
+    p,
+    label,
+    a,
+    li,
+    span {
+      font-size: 14px !important;
+    }
+
+    /* ===== Small ===== */
+    html.root-text-sm h1 {
+      font-size: 24px !important;
+    }
+
+    html.root-text-sm h2 {
+      font-size: 22px !important;
+    }
+
+    html.root-text-sm h3 {
+      font-size: 20px !important;
+    }
+
+    html.root-text-sm h4 {
+      font-size: 18px !important;
+    }
+
+    html.root-text-sm h5 {
+      font-size: 16px !important;
+    }
+
+    html.root-text-sm h6 {
+      font-size: 14px !important;
+    }
+
+    html.root-text-sm p,
+    html.root-text-sm label,
+    html.root-text-sm li,
+    html.root-text-sm a,
+    html.root-text-sm span {
+      font-size: 12px !important;
+    }
+
+    /* ===== Medium (default) ===== */
+    html.root-text h1 {
+      font-size: 32px !important;
+    }
+
+    html.root-text h2 {
+      font-size: 28px !important;
+    }
+
+    html.root-text h3 {
+      font-size: 24px !important;
+    }
+
+    html.root-text h4 {
+      font-size: 20px !important;
+    }
+
+    html.root-text h5 {
+      font-size: 18px !important;
+    }
+
+    html.root-text h6 {
+      font-size: 16px !important;
+    }
+
+    html.root-text p,
+    html.root-text label,
+    html.root-text li,
+    html.root-text a,
+    html.root-text span {
+      font-size: 14px !important;
+    }
+
+    /* ===== Large ===== */
+    html.root-text-lg h1 {
+      font-size: 36px !important;
+    }
+
+    html.root-text-lg h2 {
+      font-size: 32px !important;
+    }
+
+    html.root-text-lg h3 {
+      font-size: 28px !important;
+    }
+
+    html.root-text-lg h4 {
+      font-size: 24px !important;
+    }
+
+    html.root-text-lg h5 {
+      font-size: 22px !important;
+    }
+
+    html.root-text-lg h6 {
+      font-size: 20px !important;
+    }
+
+    html.root-text-lg p,
+    html.root-text-lg label,
+    html.root-text-lg a,
+    html.root-text-lg li,
+    html.root-text-lg span {
+      font-size: 16px !important;
+    }
+
+    /* ===== Extra Large ===== */
+    html.root-text-xl h1 {
+      font-size: 40px !important;
+    }
+
+    html.root-text-xl h2 {
+      font-size: 36px !important;
+    }
+
+    html.root-text-xl h3 {
+      font-size: 32px !important;
+    }
+
+    html.root-text-xl h4 {
+      font-size: 28px !important;
+    }
+
+    html.root-text-xl h5 {
+      font-size: 24px !important;
+    }
+
+    html.root-text-xl h6 {
+      font-size: 22px !important;
+    }
+
+    html.root-text-xl p,
+    html.root-text-xl label,
+    html.root-text-xl a,
+    html.root-text-xl li,
+    html.root-text-xl span {
+      font-size: 18px !important;
+    }
+
+    .text-12 {
+      font-size: 12px;
+    }
+
+    .navbar {
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+      min-height: 40px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0062ff, #3a8dff);
+      border: none;
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #004ecc, #2f74e0);
+    }
+
+    .settings-btn {
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      line-height: 1;
+      outline: none !important;
+      box-shadow: none !important;
+      background: transparent;
+      color: #fff !important;
+      border: 2px solid #fff !important;
+      border-radius: 50vh;
+      padding: 10px !important;
+    }
+
+    /* .settings-btn:hover {
+      transform: rotate(45deg);
+    } */
+
+    .panel-toolbar .btn-panel[data-action="panel-collapse"],
+    .panel-toolbar .btn-panel.js-panel-collapse {
+      background: #1dc9b7;
+      width: 16px;
+      max-width: 16px;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 50vh;
+
+    }
+
+    .panel-toolbar .btn-panel[data-action="panel-close"],
+    .panel-toolbar .btn-panel.js-panel-close {
+      background: #fd3995;
+      width: 16px;
+      max-width: 16px;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 50vh;
+    }
+
+    .analytics-graph-header .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.2rem;
+      height: 40px;
+    }
+
+    .analytics-graph-header .graph-card:not(:last-child) {
+      border-right: 1px solid #c9c9c9;
+      padding-right: 15px;
+    }
+
+    .analytics-graph-header .bar {
+      width: 4px;
+      background-color: #8a75aa;
+    }
+
+    .analytics-graph-header p {
+      padding: 0;
+      margin: 0;
+      color: #8a75aa;
+    }
+
+    .analytics-graph-header h6 {
+      color: #8a75aa;
+      padding: 0;
+      margin: 0;
+    }
+
+    .analytics-graph-header .graph-card.green .bar {
+      background-color: #389b2d !important;
+    }
+
+    .analytics-graph-header .graph-card.green h6,
+    .analytics-graph-header .graph-card.green p {
+      color: #389b2d !important;
+    }
+
+    .analytics-graph-header .graph-card.red .bar {
+      background-color: #d44036 !important;
+    }
+
+    .analytics-graph-header .graph-card.red h6,
+    .analytics-graph-header .graph-card.red p {
+      color: #d44036 !important;
+    }
+
+    .sortable-grid .card-header {
+      cursor: move;
+      /* border: none; */
+      background-color: transparent;
+    }
+
+    .btn-toolbar .btn-graph,
+    .btn-toolbar .btn-table {
+      background-color: transparent;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-toolbar .btn-graph.active,
+    .btn-toolbar .btn-table.active {
+      background-color: #e0e0e0;
+    }
+
+    .sortable-grid .card-header .dropdown button {
+      background-color: transparent;
+      width: 26px;
+      height: 26px;
+      border: none !important;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sortable-grid .card-header .dropdown button.show {
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-effect.flash {
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.3);
+      transition: box-shadow 0.4s ease-out;
+    }
+
+    .btn-effect::after {
+      content: '';
+      position: absolute;
+      bottom: 3px;
+      right: 3px;
+      width: 20px;
+      height: 20px;
+      background: rgba(0, 123, 255, 0.4);
+      border-radius: 50%;
+      transform: scale(0);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .btn-effect.bubble::after {
+      animation: bubbleGrow 0.6s ease-out forwards;
+    }
+
+    @keyframes bubbleGrow {
+      0% {
+        transform: scale(0);
+        opacity: 0.8;
+      }
+
+      70% {
+        transform: scale(1.5);
+        opacity: 0.3;
+      }
+
+      100% {
+        transform: scale(0);
+        opacity: 0;
+      }
+    }
+
+    .dropdown-menu .dropdown-item:hover {
+      background-color: #8a75aa !important;
+      color: #fff !important;
+    }
+
+    .table-section {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+    }
+
+    .table-section thead,
+    .table-section thead th {
+      background-color: #f2f2f2;
+      background-color: #8a75aa;
+      border-color: #8a75aa !important;
+      color: #fff;
+    }
+
+    .table-section th,
+    .table-section td {
+      border: 1px solid #e9e9e9;
+      padding: 4px 8px;
+      text-align: left;
+    }
+
+    .table-section th {
+      border-bottom: 2px solid #e9e9e9;
+    }
+
+    .table-section tbody tr:hover {
+      background-color: #ececec !important;
+    }
+
+    .table-section tbody tr:nth-child(even) {
+      background-color: #fafafa;
+    }
+
+    .file-recoveries-section .small-chart-div {
+      width: 35px;
+      height: 35px;
+      padding: 5px;
+      border-radius: 4px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background-color: #6ab8f7;
+      gap: 2px;
+    }
+
+    .file-recoveries-section .small-chart-div span {
+      width: 3px;
+      max-width: 3px;
+      min-width: 3px;
+      background-color: #fff;
+    }
+
+    .file-recoveries-section p {
+      color: gray;
+      font-size: 12px !important;
+    }
+
+    .file-recoveries-section h6 {
+      font-weight: 600;
+      font-size: 14px !important;
+    }
+  </style>
+
+  <!-- Settings Modal -->
+  <style>
+    .modal.show {
+      background-color: rgba(0, 0, 0, 0.3) !important;
+      margin: 0;
+    }
+
+    .modal-header {
+      background: linear-gradient(250deg, #3e93d6, #8a75aa);
+      border-radius: 0;
+      padding: 20px 15px;
+    }
+
+    .modal.right .modal-dialog {
+      position: fixed;
+      margin: auto;
+      width: 320px;
+      height: 100%;
+      -webkit-transform: translate3d(0%, 0, 0);
+      -ms-transform: translate3d(0%, 0, 0);
+      -o-transform: translate3d(0%, 0, 0);
+      transform: translate3d(0%, 0, 0);
+      right: 0;
+    }
+
+    .modal.right .modal-content {
+      height: 100%;
+      overflow-y: auto;
+      box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2);
+      border-radius: 0;
+      border: none;
+    }
+
+    .modal.right.fade .modal-dialog {
+      right: -320px;
+      -webkit-transition: opacity 0.3s linear, right 0.3s ease-out;
+      -moz-transition: opacity 0.3s linear, right 0.3s ease-out;
+      -o-transition: opacity 0.3s linear, right 0.3s ease-out;
+      transition: opacity 0.3s linear, right 0.3s ease-out;
+    }
+
+    .modal.right.fade.show .modal-dialog {
+      right: 0;
+    }
+
+    .custom-close {
+      filter: invert(100%) grayscale(100%) brightness(200%);
+    }
+
+    .applayout-switch-section {
+      border: 1px solid lightgray;
+      border-radius: 8px;
+      padding: 5px 10px;
+    }
+
+    .applayout-switch-section .setting-item i {
+      font-size: 14px;
+      color: #000;
+      cursor: pointer;
+    }
+
+    .applayout-switch-section .setting-item h6 {
+      color: #666666;
+      margin: 0;
+    }
+
+    .applayout-switch-section .setting-item p {
+      padding: 0;
+      margin: 0;
+      color: gray;
+    }
+
+    .applayout-switch-section .toggle-circle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .applayout-switch-section .toggle-circle input[type="radio"] {
+      display: none;
+    }
+
+    .applayout-switch-section .toggle-circle label {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid #8a75aa;
+      cursor: pointer;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .applayout-switch-section .toggle-circle input[type="radio"]:checked+label {
+      background: #8a75aa;
+      box-shadow: 0 0 0 3px #d6cdea inset;
+    }
+
+    .reset-button-section button {
+      border: 1px solid #8a75aa !important;
+      background-color: #8a75aa;
+      width: 50%;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .reset-button-section button:first-child {
+      background-color: transparent;
+      color: #8a75aa;
+    }
+
+    .btn-font-size-section .btn {
+      border: 1px solid #ddd;
+      background: #ffffff;
+      color: #555;
+      font-weight: 500;
+      padding: 6px 14px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-font-size-section input {
+      display: none;
+    }
+
+    .btn-font-size-section .btn:not(:last-child) {
+      border-right: none;
+    }
+
+    .btn-font-size-section .btn:hover {
+      background: #eee;
+      color: #333;
+    }
+
+    .btn-font-size-section .btn.active {
+      background: #8a75aa;
+      color: #fff;
+      border-color: #8a75aa;
+      box-shadow: 0 2px 6px rgba(142, 96, 216, 0.4);
+      z-index: 1;
+    }
+
+    .btn-font-size-section .btn:first-child {
+      border-radius: 6px 0 0 6px;
+    }
+
+    .btn-font-size-section .btn:last-child {
+      border-radius: 0 6px 6px 0;
+    }
+  </style>
+
+</head>
+
+<body class="" style="background-color: #faf5fd;">
+
+  <!-- Header -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow py-2" style="background-color: #886ab5;">
+    <div class="container-fluid">
+      <h4 class="text-light m-0">Analytical Dashboard</h4>
+      <div class="d-flex align-items-center">
+        <div class="btn settings-btn" data-bs-toggle="modal" data-bs-target="#settingsModal">
+          <!-- ⚙️ -->
+          LS
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard -->
+  <div class="py-3">
+    <div id="dashboard" class="w-100 row g-3 px-2 px-lg-4">
+      <!-- Include SortableJS -->
+      <div class="analytics-graph-header d-flex justify-content-between align-items-center">
+        <h1>
+        </h1>
+
+        <div class="w-75 d-flex justify-content-end gap-3">
+
+          <div class="graph-card g-3 d-flex align-items-end">
+            <div>
+              <p>Debt Collection</p>
+              <h6>$47,000</h6>
+            </div>
+            <div class="bar-chart ps-3">
+              <div class="bar" style="height: 25%;"></div>
+              <div class="bar" style="height: 40%;"></div>
+              <div class="bar" style="height: 25%;"></div>
+              <div class="bar" style="height: 70%;"></div>
+              <div class="bar" style="height: 80%;"></div>
+              <div class="bar" style="height: 20%;"></div>
+              <div class="bar" style="height: 50%;"></div>
+              <div class="bar" style="height: 70%;"></div>
+              <div class="bar" style="height: 65%;"></div>
+              <div class="bar" style="height: 50%;"></div>
+            </div>
+          </div>
+
+          <div class="graph-card green g-3 d-flex align-items-end">
+            <div>
+              <p>BIR</p>
+              <h6>$47,000</h6>
+            </div>
+            <div class="bar-chart ps-3">
+              <div class="bar" style="height: 25%;"></div>
+              <div class="bar" style="height: 40%;"></div>
+              <div class="bar" style="height: 25%;"></div>
+              <div class="bar" style="height: 70%;"></div>
+              <div class="bar" style="height: 80%;"></div>
+              <div class="bar" style="height: 40%;"></div>
+              <div class="bar" style="height: 10%;"></div>
+              <div class="bar" style="height: 70%;"></div>
+              <div class="bar" style="height: 65%;"></div>
+              <div class="bar" style="height: 50%;"></div>
+            </div>
+          </div>
+
+          <div class="graph-card g-3 red d-flex align-items-end">
+            <div>
+              <p>EXPENSES</p>
+              <h6>$47,000</h6>
+            </div>
+            <div class="bar-chart ps-3">
+              <div class="bar" style="height: 25%;"></div>
+              <div class="bar" style="height: 40%;"></div>
+              <div class="bar" style="height: 25%;"></div>
+              <div class="bar" style="height: 70%;"></div>
+              <div class="bar" style="height: 80%;"></div>
+              <div class="bar" style="height: 20%;"></div>
+              <div class="bar" style="height: 20%;"></div>
+              <div class="bar" style="height: 70%;"></div>
+              <div class="bar" style="height: 65%;"></div>
+              <div class="bar" style="height: 50%;"></div>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center gap-3">
+              <div class="d-flex flex-column align-items-center mt-2">
+                <small class="" style="color: #543a7a;">Active Files: <b>5827</b></small>
+                <small class="">Total Files: <b>32492</b></small>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <style>
+        .world-map-section {
+          position: relative;
+          background-color: #eefcfd;
+        }
+
+        .world-map-section svg {
+          width: 100% !important;
+          height: 100% !important;
+          max-height: 450px;
+          min-height: 450px;
+        }
+
+        .world-map-section .jvectormap-zoomin,
+        .world-map-section .jvectormap-zoomout {
+          position: absolute;
+          top: 10px;
+          width: 30px;
+          height: 30px;
+          background-color: rgb(216, 216, 216);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #000000;
+          font-size: 18px;
+          font-weight: 700;
+          line-height: normal;
+          border-radius: 4px;
+          border: 1px solid #999;
+          cursor: pointer;
+        }
+
+        .world-map-section .jvectormap-zoomout {
+          top: 50px;
+        }
+      </style>
+
+      <div class="drag-drop-section col-lg-12 sortable-grid">
+        <div id="panel-0" class="card shadow-sm" style="position: relative;">
+          <!-- Header -->
+          <div class="card-header d-flex align-items-center justify-content-between">
+            <h5 class="mb-0">Smart Chat 2</h5>
+            <div class="btn-toolbar panel-toolbar d-flex align-items-center">
+              <!-- Collapse -->
+              <button class="btn-panel hover-effect-dot js-panel-collapse waves-effect waves-themed mx-2 border-0"
+                data-bs-toggle="collapse" data-bs-target="#chatBody2" aria-expanded="true" title="Collapse Panel">
+              </button>
+
+              <!-- Close -->
+              <button class="btn-panel hover-effect-dot js-panel-close waves-effect waves-themed border-0 pl-2"
+                type="button" title="Close Panel">
+              </button>
+
+              <div class="dropdown ms-2">
+                <button class="btn btn-sm btn-light" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown"
+                  aria-expanded="false">
+                  <i class="bi bi-three-dots-vertical"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end p-0"
+                  style="min-width: 115px; border-radius: 4px; top: 3px; background-color: #faf5fd;">
+                  <li class="border-bottom">
+                    <a class="dropdown-item d-flex justify-content-between align-items-center download-pdf" href="#">
+                      PDF <i class="bi bi-file-pdf-fill text-danger"></i>
+                    </a>
+                  </li>
+                  <li class="border-bottom">
+                    <a class="dropdown-item d-flex justify-content-between align-items-center download-image" href="#">
+                      Image <i class="bi bi-file-image"></i>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item d-flex justify-content-between align-items-center copy-section" href="#">
+                      Copy <i class="bi bi-clipboard"></i>
+                    </a>
+                  </li>
+                </ul>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div id="chatBody2" class="collapse show py-2 px-3">
+            <div class="row align-items-center justify-content-center" style="height: 450px; overflow: auto;">
+              <!-- jQuery -->
+              <div id="world-map" class="w-100 world-map-section" style="height: 450px;"></div>
+
+              <script>
+                $(function () {
+                  var countryValues = {
+                    US: 3760125,
+                    CA: 1250000,
+                    BR: 900000,
+                    IN: 1500000,
+                    AU: 750000,
+                    RU: 2100000,
+                    CN: 3200000,
+                    FR: 1100000,
+                    DE: 1400000,
+                    JP: 1800000
+                  };
+
+                  $('#world-map').vectorMap({
+                    map: 'world_mill',
+                    backgroundColor: 'transparent',
+                    zoomOnScroll: false,
+                    panOnDrag: false,
+                    regionStyle: {
+                      initial: { fill: '#e0e0e0' },
+                      hover: { fill: '#a0a0a0' }
+                    },
+                    series: {
+                      regions: [{
+                        values: countryValues,
+                        scale: ['#c6dbef', '#886ab5', '#6baed6', '#3182bd', '#08519c'], // professional gradient
+                        normalizeFunction: 'polynomial'
+                      }]
+                    },
+                    onRegionTipShow: function (e, el, code) {
+                      const value = countryValues[code] || 0;
+                      el.html(el.html() + ' - $' + value.toLocaleString());
+                    }
+                  });
+
+                  $('#world-map svg').css({ width: '100%', height: '100%' });
+                });
+              </script>
+
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+
+      <div class="drag-drop-section col-lg-4 sortable-grid">
+        <div id="panel-1" class="card shadow-sm" style="position: relative;">
+          <!-- Header -->
+          <div class="card-header d-flex align-items-center justify-content-between">
+            <h6 class="mb-0">Monthly Case Register</h6>
+            <div class="btn-toolbar panel-toolbar d-flex align-items-center">
+              <button id="btnGraph" class="btn-graph border-0 me-2 rounded-1 active">
+                <i class="bi bi-bar-chart-line-fill"></i>
+              </button>
+              <button id="btnTable" class="btn-table border-0 rounded-1">
+                <i class="bi bi-grid-3x3-gap-fill"></i>
+              </button>
+              <!-- <button class="btn-panel hover-effect-dot js-panel-collapse waves-effect waves-themed mx-2 border-0"
+                data-bs-toggle="collapse" data-bs-target="#chatBody1" aria-expanded="true"
+                title="Collapse Panel"></button>
+              <button class="btn-panel hover-effect-dot js-panel-close waves-effect waves-themed border-0 pl-2"
+                data-bs-dismiss="card" title="Close Panel"></button> -->
+              <div class="dropdown ms-2">
+                <button class="btn btn-sm btn-light btn-effect" type="button" id="dropdownMenuButton2"
+                  data-bs-toggle="dropdown" aria-expanded="false">
+                  <i class="bi bi-three-dots-vertical"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end p-0"
+                  style="min-width: 115px; border-radius: 4px; top: 3px; background-color: #faf5fd;">
+                  <li class="border-bottom">
+                    <a class="dropdown-item d-flex justify-content-between align-items-center download-pdf" href="#">
+                      PDF <i class="bi bi-file-pdf-fill text-danger"></i>
+                    </a>
+                  </li>
+                  <li class="border-bottom">
+                    <a class="dropdown-item d-flex justify-content-between align-items-center download-image" href="#">
+                      Image <i class="bi bi-file-image"></i>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item d-flex justify-content-between align-items-center copy-section" href="#">
+                      Copy <i class="bi bi-clipboard"></i>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div id="chatBody1" class="collapse show py-2 px-3">
+            <div class="cart-section" id="graphSection" style="height: 300px; overflow: auto;">
+              <canvas id="myChart"></canvas>
+            </div>
+
+            <div class="table-section" id="tableSection" style="display: none; height: 300px; overflow: auto;">
+              <table>
+                <thead class="table-light sticky-top" style="top: -1px; z-index: 1;">
+                  <tr>
+                    <th width="1%">#</th>
+                    <th width="10%">Client Code</th>
+                    <th width="5%">Creditor</th>
+                    <th width="10%">Status</th>
+                    <th width="10%">Country</th>
+                    <th width="4%">Amount</th>
+                    <th width="10%">Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Sinosure</td>
+                    <td>5000</td>
+                    <td>Active</td>
+                    <td>USA</td>
+                    <td>$3,000</td>
+                    <td>2025-09-01</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>CL002</td>
+                    <td>1500</td>
+                    <td>Pending</td>
+                    <td>UK</td>
+                    <td>$1,500</td>
+                    <td>2025-08-15</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>CL003</td>
+                    <td>4000</td>
+                    <td>Active</td>
+                    <td>Germany</td>
+                    <td>$3,000</td>
+                    <td>2025-07-20</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>CL004</td>
+                    <td>1000</td>
+                    <td>Inactive</td>
+                    <td>India</td>
+                    <td>$1,500</td>
+                    <td>2025-06-05</td>
+                  </tr>
+                  <tr>
+                    <td>5</td>
+                    <td>CL005</td>
+                    <td>3500</td>
+                    <td>Active</td>
+                    <td>Canada</td>
+                    <td>$2,500</td>
+                    <td>2025-05-30</td>
+                  </tr>
+                  <tr>
+                    <td>6</td>
+                    <td>CL006</td>
+                    <td>2500</td>
+                    <td>Pending</td>
+                    <td>Australia</td>
+                    <td>$1,500</td>
+                    <td>2025-04-12</td>
+                  </tr>
+                  <tr>
+                    <td>7</td>
+                    <td>CL006</td>
+                    <td>2500</td>
+                    <td>Pending</td>
+                    <td>Australia</td>
+                    <td>$1,500</td>
+                    <td>2025-04-12</td>
+                  </tr>
+                  <tr>
+                    <td>8</td>
+                    <td>CL006</td>
+                    <td>2500</td>
+                    <td>Pending</td>
+                    <td>Australia</td>
+                    <td>$1,500</td>
+                    <td>2025-04-12</td>
+                  </tr>
+                  <tr>
+                    <td>9</td>
+                    <td>CL006</td>
+                    <td>2500</td>
+                    <td>Pending</td>
+                    <td>Australia</td>
+                    <td>$1,500</td>
+                    <td>2025-04-12</td>
+                  </tr>
+                  <tr>
+                    <td>10</td>
+                    <td>CL006</td>
+                    <td>2500</td>
+                    <td>Pending</td>
+                    <td>Australia</td>
+                    <td>$1,500</td>
+                    <td>2025-04-12</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drag-drop-section col-lg-4 sortable-grid">
+        <div id="panel-2" class="card shadow-sm" style="position: relative;">
+          <!-- Header -->
+          <div class="card-header d-flex align-items-center justify-content-between">
+            <h5 class="mb-0">Smart Chat 2</h5>
+            <div class="btn-toolbar panel-toolbar d-flex align-items-center">
+              <!-- Collapse -->
+              <button class="btn-panel hover-effect-dot js-panel-collapse waves-effect waves-themed mx-2 border-0"
+                data-bs-toggle="collapse" data-bs-target="#chatBody2" aria-expanded="true" title="Collapse Panel">
+              </button>
+
+              <!-- Close -->
+              <button class="btn-panel hover-effect-dot js-panel-close waves-effect waves-themed border-0 pl-2"
+                type="button" title="Close Panel">
+              </button>
+
+              <div class="dropdown ms-2">
+                <button class="btn btn-sm btn-light" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown"
+                  aria-expanded="false">
+                  <i class="bi bi-three-dots-vertical"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end p-0"
+                  style="min-width: 115px; border-radius: 4px; top: 3px; background-color: #faf5fd;">
+                  <li class="border-bottom">
+                    <a class="dropdown-item d-flex justify-content-between align-items-center download-pdf" href="#">
+                      PDF <i class="bi bi-file-pdf-fill text-danger"></i>
+                    </a>
+                  </li>
+                  <li class="border-bottom">
+                    <a class="dropdown-item d-flex justify-content-between align-items-center download-image" href="#">
+                      Image <i class="bi bi-file-image"></i>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item d-flex justify-content-between align-items-center copy-section" href="#">
+                      Copy <i class="bi bi-clipboard"></i>
+                    </a>
+                  </li>
+                </ul>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div id="chatBody2" class="collapse show py-2 px-3">
+            <div class="row align-items-center justify-content-center" style="height: 300px; overflow: auto;">
+              <!-- Donut chart -->
+              <div class="col-md-5 p-3">
+                <canvas id="donutChart"></canvas>
+              </div>
+
+              <!-- Custom legend with progress bars -->
+              <div class="col-md-5 ps-5">
+                <div class="mb-2">
+                  <small class="text-12" style="color: #8a75aa;;">Current Usage</small>
+                  <div class="progress" style="height: 5px;">
+                    <div class="progress-bar" style="width: 75%; background-color: #8a75aa;"></div>
+                  </div>
+                </div>
+                <div class="mb-2">
+                  <small class="text-12" style="color: #2196f3;;">Net Usage</small>
+                  <div class="progress" style="height: 5px;">
+                    <div class="progress-bar" style="width: 30%; background-color: #2196f3;"></div>
+                  </div>
+                </div>
+                <div class="mb-2">
+                  <small class="text-12" style="color: #fbc02d;;">Users blocked</small>
+                  <div class="progress" style="height: 5px;">
+                    <div class="progress-bar" style="width: 45%; background-color: #fbc02d;"></div>
+                  </div>
+                </div>
+                <div class="mb-2">
+                  <small class="text-12" style="color: #ec407a;;">Custom cases</small>
+                  <div class="progress" style="height: 5px;">
+                    <div class="progress-bar" style="width: 15%; background-color: #ec407a;"></div>
+                  </div>
+                </div>
+                <div class="mb-2">
+                  <small class="text-12" style="color: #26a69a;;">Test logs</small>
+                  <div class="progress" style="height: 5px;">
+                    <div class="progress-bar" style="width: 25%; background-color: #26a69a;"></div>
+                  </div>
+                </div>
+                <div class="mb-2">
+                  <small class="text-12" style="color: #616161;;">Uptime records</small>
+                  <div class="progress" style="height: 5px;">
+                    <div class="progress-bar" style="width: 10%; background-color: #616161;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <div class="drag-drop-section col-lg-4 sortable-grid">
+        <div id="panel-3" class="card shadow-sm" style="position: relative;">
+          <!-- Header -->
+          <div class="card-header d-flex align-items-center justify-content-between">
+            <h5 class="mb-0">Confirmation Awaited</h5>
+            <div class="btn-toolbar panel-toolbar d-flex align-items-center">
+              <!-- Collapse -->
+              <button class="btn-panel hover-effect-dot js-panel-collapse waves-effect waves-themed mx-2 border-0"
+                data-bs-toggle="collapse" data-bs-target="#chatBody3" aria-expanded="true" title="Collapse Panel">
+              </button>
+
+              <!-- Close -->
+              <button class="btn-panel hover-effect-dot js-panel-close waves-effect waves-themed border-0 pl-2"
+                type="button" title="Close Panel">
+              </button>
+
+
+              <div class="dropdown ms-2">
+                <button class="btn btn-sm btn-light" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown"
+                  aria-expanded="false">
+                  <i class="bi bi-three-dots-vertical"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton2">
+                  <li><a class="dropdown-item" href="#">Refresh Content</a></li>
+                  <li><a class="dropdown-item" href="#">Lock Position</a></li>
+                  <li>
+                    <hr class="dropdown-divider">
+                  </li>
+                  <li><a class="dropdown-item" href="#">Reset Panel</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div id="chatBody3" class="collapse show py-2 px-3">
+            <div style="height: 300px;">
+              <div
+                class="file-recoveries-section d-flex flex-wrap gap-2 align-items-center justify-content-between py-1">
+                <div class="d-flex align-items-center gap-2">
+                  <div class="small-chart-div">
+                    <span style="height: 30%;"></span>
+                    <span style="height: 40%;"></span>
+                    <span style="height: 50%;"></span>
+                    <span style="height: 80%;"></span>
+                    <span style="height: 20%;"></span>
+                  </div>
+                  <div>
+                    <p class="m-0 text-12" style="font-size: 12px !important;"> Files </p>
+                    <h6 class="m-0" style="font-size: 14px !important;">204</h6>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                  <div class="small-chart-div">
+                    <span style="height: 40%;"></span>
+                    <span style="height: 30%;"></span>
+                    <span style="height: 80%;"></span>
+                    <span style="height: 50%;"></span>
+                    <span style="height: 80%;"></span>
+                  </div>
+                  <div>
+                    <p class="m-0 text-12" style="font-size: 12px !important;"> Recoveries</p>
+                    <h6 class="m-0" style="font-size: 14px !important;">445</h6>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                  <div class="small-chart-div" style="background-color: #ff6385e7;">
+                    <span style="height: 50%;"></span>
+                    <span style="height: 60%;"></span>
+                    <span style="height: 40%;"></span>
+                    <span style="height: 70%;"></span>
+                    <span style="height: 80%;"></span>
+                  </div>
+                  <div>
+                    <p class="m-0 text-12" style="font-size: 12px !important;">Total Recovery</p>
+                    <h6 class="m-0" style="font-size: 14px !important;">656884250</h6>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                  <div class="small-chart-div" style="background-color: #ff6385e7;">
+                    <span style="height: 90%;"></span>
+                    <span style="height: 70%;"></span>
+                    <span style="height: 80%;"></span>
+                    <span style="height: 50%;"></span>
+                    <span style="height: 30%;"></span>
+                  </div>
+                  <div>
+                    <p class="m-0 text-12" style="font-size: 12px !important;">Total Billable</p>
+                    <h6 class="m-0" style="font-size: 14px !important;">69847410</h6>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="mt-1 d-flex align-items justify-content-center" style="height: 250px;">
+                <canvas id="horizontalChart"></canvas>
+              </div>
+
+              <script>
+                const fileData = document.getElementById('horizontalChart').getContext('2d');
+
+                new Chart(fileData, {
+                  type: 'bar',
+                  data: {
+                    labels: ['Upto 30 days', '31–90 days', '91–180 days', '>180 days'],
+                    datasets: [
+                      {
+                        label: 'Dataset 1',
+                        data: [10, 20, 50, 35],
+                        backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                        barThickness: 10
+                      },
+                      {
+                        label: 'Dataset 2',
+                        data: [5, 15, 25, 35],
+                        backgroundColor: 'rgba(255, 99, 132, 0.7)',
+                        barThickness: 10,
+                      }
+                    ]
+                  },
+                  options: {
+                    indexAxis: 'y', // horizontal
+                    responsive: true,
+                    plugins: {
+                      legend: { display: false }, // hides legend
+                      tooltip: { mode: 'index', intersect: false }
+                    },
+                    scales: {
+                      x: { beginAtZero: true }
+                    }
+                  }
+                });
+              </script>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drag-drop-section col-lg-4 sortable-grid">
+        <div id="panel-4" class="card shadow-sm" style="position: relative;">
+          <!-- Header -->
+          <div class="card-header d-flex align-items-center justify-content-between">
+            <h5 class="mb-0">Smart Chat 4</h5>
+            <div class="btn-toolbar panel-toolbar d-flex align-items-center">
+              <!-- Collapse -->
+              <button class="btn-panel hover-effect-dot js-panel-collapse waves-effect waves-themed mx-2 border-0"
+                data-bs-toggle="collapse" data-bs-target="#chatBody4" aria-expanded="true" title="Collapse Panel">
+              </button>
+
+              <!-- Close -->
+              <button class="btn-panel hover-effect-dot js-panel-close waves-effect waves-themed border-0 pl-2"
+                type="button" title="Close Panel">
+              </button>
+
+              <div class="dropdown ms-2">
+                <button class="btn btn-sm btn-light" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown"
+                  aria-expanded="false">
+                  <i class="bi bi-three-dots-vertical"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton2">
+                  <li><a class="dropdown-item" href="#">Refresh Content</a></li>
+                  <li><a class="dropdown-item" href="#">Lock Position</a></li>
+                  <li>
+                    <hr class="dropdown-divider">
+                  </li>
+                  <li><a class="dropdown-item" href="#">Reset Panel</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div id="chatBody4" class="collapse show py-2 px-3">
+            <div style="height: 300px;">
+              <canvas id="fileInvoiceChart"></canvas>
+            </div>
+            <script>
+              new Chart(document.getElementById("fileInvoiceChart"), {
+                type: 'bar',
+                data: {
+                  labels: ['Upto 30 Days', '31–90 Days', '91–180 Days', 'Above 180 Days'],
+                  datasets: [
+                    { label: "Files", data: [91, 67, 33, 75], backgroundColor: "#3498db", barThickness: 15, borderRadius: 3 },
+                    { label: "Invoices", data: [126, 85, 44, 220], backgroundColor: "#9b59b6", barThickness: 15, borderRadius: 3 }
+                  ]
+                },
+                options: {
+                  responsive: true,
+                  plugins: { legend: { position: 'top' } },
+                  scales: { y: { beginAtZero: true } }
+                }
+              });
+            </script>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="drag-drop-section col-lg-4 sortable-grid">
+        <div id="panel-5" class="card shadow-sm" style="position: relative;">
+          <!-- Header -->
+          <div class="card-header d-flex align-items-center justify-content-between">
+            <h5 class="mb-0">Smart Chat 5</h5>
+            <div class="btn-toolbar panel-toolbar d-flex align-items-center">
+              <!-- Collapse -->
+              <button class="btn-panel hover-effect-dot js-panel-collapse waves-effect waves-themed mx-2 border-0"
+                data-bs-toggle="collapse" data-bs-target="#chatBody5" aria-expanded="true" title="Collapse Panel">
+              </button>
+
+              <!-- Close -->
+              <button class="btn-panel hover-effect-dot js-panel-close waves-effect waves-themed border-0 pl-2"
+                type="button" title="Close Panel">
+              </button>
+
+              <div class="dropdown ms-2">
+                <button class="btn btn-sm btn-light" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown"
+                  aria-expanded="false">
+                  <i class="bi bi-three-dots-vertical"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton2">
+                  <li><a class="dropdown-item" href="#">Refresh Content</a></li>
+                  <li><a class="dropdown-item" href="#">Lock Position</a></li>
+                  <li>
+                    <hr class="dropdown-divider">
+                  </li>
+                  <li><a class="dropdown-item" href="#">Reset Panel</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div id="chatBody5" class="collapse show py-2 px-3">
+            <div class="d-flex align-items-center justify-content-center" style="height: 300px;">
+              <canvas id="summaryChart"></canvas>
+            </div>
+            <script>
+              new Chart(document.getElementById("summaryChart"), {
+                type: 'doughnut',
+                data: {
+                  labels: ['Recoveries', 'Remaining Files'],
+                  datasets: [{
+                    data: [445, 204 - 445],
+                    backgroundColor: ['#2ecc71', '#ecf0f1']
+                  }]
+                },
+                options: {
+                  cutout: '70%',
+                  plugins: { legend: { position: 'bottom' } },
+                }
+              });
+            </script>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="drag-drop-section col-lg-4 sortable-grid">
+        <div id="panel-6" class="card shadow-sm" style="position: relative;">
+          <!-- Header -->
+          <div class="card-header d-flex align-items-center justify-content-between">
+            <h5 class="mb-0">Smart Chat 6</h5>
+            <div class="btn-toolbar panel-toolbar d-flex align-items-center">
+              <!-- Collapse -->
+              <button class="btn-panel hover-effect-dot js-panel-collapse waves-effect waves-themed mx-2 border-0"
+                data-bs-toggle="collapse" data-bs-target="#chatBody6" aria-expanded="true" title="Collapse Panel">
+              </button>
+
+              <!-- Close -->
+              <button class="btn-panel hover-effect-dot js-panel-close waves-effect waves-themed border-0 pl-2"
+                type="button" title="Close Panel">
+              </button>
+
+              <div class="dropdown ms-2">
+                <button class="btn btn-sm btn-light" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown"
+                  aria-expanded="false">
+                  <i class="bi bi-three-dots-vertical"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton2">
+                  <li><a class="dropdown-item" href="#">Refresh Content</a></li>
+                  <li><a class="dropdown-item" href="#">Lock Position</a></li>
+                  <li>
+                    <hr class="dropdown-divider">
+                  </li>
+                  <li><a class="dropdown-item" href="#">Reset Panel</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div id="chatBody6" class="collapse show py-2 px-3">
+            <div style="height: 300px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drag-drop-section col-lg-4 sortable-grid">
+        <div id="panel-7" class="card shadow-sm" style="position: relative;">
+          <!-- Header -->
+          <div class="card-header d-flex align-items-center justify-content-between">
+            <h5 class="mb-0">Smart Chat 7</h5>
+            <div class="btn-toolbar panel-toolbar d-flex align-items-center">
+              <!-- Collapse -->
+              <button class="btn-panel hover-effect-dot js-panel-collapse waves-effect waves-themed mx-2 border-0"
+                data-bs-toggle="collapse" data-bs-target="#chatBody7" aria-expanded="true" title="Collapse Panel">
+              </button>
+
+              <!-- Close -->
+              <button class="btn-panel hover-effect-dot js-panel-close waves-effect waves-themed border-0 pl-2"
+                type="button" title="Close Panel">
+              </button>
+
+              <div class="dropdown ms-2">
+                <button class="btn btn-sm btn-light" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown"
+                  aria-expanded="false">
+                  <i class="bi bi-three-dots-vertical"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton2">
+                  <li><a class="dropdown-item" href="#">Refresh Content</a></li>
+                  <li><a class="dropdown-item" href="#">Lock Position</a></li>
+                  <li>
+                    <hr class="dropdown-divider">
+                  </li>
+                  <li><a class="dropdown-item" href="#">Reset Panel</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div id="chatBody7" class="collapse show py-2 px-3">
+            <div class="">
+              <canvas id="quarterChart"></canvas>
+            </div>
+
+            <script>
+              const cartFour = document.getElementById('quarterChart').getContext('2d');
+
+              new Chart(cartFour, {
+                type: 'bar',
+                data: {
+                  labels: ['Quarter 1', 'Quarter 2', 'Quarter 3', 'Quarter 4'],
+                  datasets: [
+                    { label: 'Series 1', data: [5, 4, 3, 7], backgroundColor: '#805ad5', maxBarThickness: 10, minBarLength: 10 }, // Purple
+                    { label: 'Series 2', data: [3, 2, 9, 5], backgroundColor: '#ed64a6', maxBarThickness: 10, minBarLength: 10 }, // Pink
+                    { label: 'Series 3', data: [1, 5, 8, 4], backgroundColor: '#f6ad55', maxBarThickness: 10, minBarLength: 10 }, // Orange
+                    { label: 'Series 4', data: [0.5, 3, 4, 6], backgroundColor: '#4299e1', maxBarThickness: 10, minBarLength: 10 }, // Blue
+                    { label: 'Series 5', data: [4, 1, 2, 1], backgroundColor: '#4a5568', maxBarThickness: 10, minBarLength: 10 }  // Dark Gray
+
+                  ]
+                },
+                options: {
+                  responsive: true,
+                  plugins: {
+                    legend: { display: false }
+                  },
+                  scales: {
+                    x: { stacked: false },
+                    y: {
+                      beginAtZero: true,
+                      ticks: { stepSize: 1 }
+                    }
+                  }
+                }
+              });
+            </script>
+          </div>
+        </div>
+      </div>
+
+      <div class="drag-drop-section col-lg-4 sortable-grid">
+        <div id="panel-8" class="card shadow-sm" style="position: relative;">
+          <!-- Header -->
+          <div class="card-header d-flex align-items-center justify-content-between">
+            <h5 class="mb-0">Smart Chat 8</h5>
+            <div class="btn-toolbar panel-toolbar d-flex align-items-center">
+              <!-- Collapse -->
+              <button class="btn-panel hover-effect-dot js-panel-collapse waves-effect waves-themed mx-2 border-0"
+                data-bs-toggle="collapse" data-bs-target="#chatBody8" aria-expanded="true" title="Collapse Panel">
+              </button>
+
+              <!-- Close -->
+              <button class="btn-panel hover-effect-dot js-panel-close waves-effect waves-themed border-0 pl-2"
+                type="button" title="Close Panel">
+              </button>
+
+              <div class="dropdown ms-2">
+                <button class="btn btn-sm btn-light" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown"
+                  aria-expanded="false">
+                  <i class="bi bi-three-dots-vertical"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton2">
+                  <li><a class="dropdown-item" href="#">Refresh Content</a></li>
+                  <li><a class="dropdown-item" href="#">Lock Position</a></li>
+                  <li>
+                    <hr class="dropdown-divider">
+                  </li>
+                  <li><a class="dropdown-item" href="#">Reset Panel</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div id="chatBody8" class="collapse show">
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+          </div>
+        </div>
+      </div>
+
+      <div class="drag-drop-section col-lg-4 sortable-grid">
+        <div id="panel-9" class="card shadow-sm" style="position: relative;">
+          <!-- Header -->
+          <div class="card-header d-flex align-items-center justify-content-between">
+            <h5 class="mb-0">Smart Chat 9</h5>
+            <div class="btn-toolbar panel-toolbar d-flex align-items-center">
+              <!-- Collapse -->
+              <button class="btn-panel hover-effect-dot js-panel-collapse waves-effect waves-themed mx-2 border-0"
+                data-bs-toggle="collapse" data-bs-target="#chatBody9" aria-expanded="true" title="Collapse Panel">
+              </button>
+
+              <!-- Close -->
+              <button class="btn-panel hover-effect-dot js-panel-close waves-effect waves-themed border-0 pl-2"
+                type="button" title="Close Panel">
+              </button>
+
+
+              <div class="dropdown ms-2">
+                <button class="btn btn-sm btn-light" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown"
+                  aria-expanded="false">
+                  <i class="bi bi-three-dots-vertical"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton2">
+                  <li><a class="dropdown-item" href="#">Refresh Content</a></li>
+                  <li><a class="dropdown-item" href="#">Lock Position</a></li>
+                  <li>
+                    <hr class="dropdown-divider">
+                  </li>
+                  <li><a class="dropdown-item" href="#">Reset Panel</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div id="chatBody9" class="collapse show">
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade right" id="settingsModal" tabindex="-1" data-bs-backdrop="false">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <div class="d-flex align-items-center gap-3">
+              <div>
+                <img style="width: 35px; height: 35px; border-radius: 50vh; border: 2px solid #cfbaf0;"
+                  src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="">
+              </div>
+              <div>
+                <h6 class="text-light m-0">Lakshay Sachdeva</h6>
+                <p class="text-12 text-light m-0">Lakshay@ucs-mail.com</p>
+              </div>
+            </div>
+            <button type="button" class="btn-close custom-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="applayout-switch-section px-2" id="settingsList">
+
+              <div class="setting-item d-flex justify-content-between align-items-center my-2" data-target="#panel-1">
+                <div>
+                  <p class="text-black">Smart Chat 1</p>
+                </div>
+                <div class="toggle-circle">
+                  <input type="radio" id="panel-1-show" name="panel-1" checked>
+                  <label for="panel-1-show" title="Show"></label>
+                  <p class="text-12">Show</p>
+                  <input type="radio" id="panel-1-hide" name="panel-1">
+                  <label for="panel-1-hide" title="Hide"></label>
+                  <p class="text-12">Hide</p>
+                </div>
+              </div>
+
+              <div class="setting-item d-flex justify-content-between align-items-center my-2" data-target="#panel-2">
+                <div>
+                  <p class="text-black">Smart Chat 2</p>
+                </div>
+                <div class="toggle-circle">
+                  <input type="radio" id="panel-2-show" name="panel-2" checked>
+                  <label for="panel-2-show" title="Show"></label>
+                  <p class="text-12">Show</p>
+                  <input type="radio" id="panel-2-hide" name="panel-2">
+                  <label for="panel-2-hide" title="Hide"></label>
+                  <p class="text-12">Hide</p>
+                </div>
+              </div>
+
+              <div class="setting-item d-flex justify-content-between align-items-center my-2" data-target="#panel-3">
+                <div>
+                  <p class="text-black">Smart Chat 3</p>
+                </div>
+                <div class="toggle-circle">
+                  <input type="radio" id="panel-3-show" name="panel-3" checked>
+                  <label for="panel-3-show" title="Show"></label>
+                  <p class="text-12">Show</p>
+
+                  <input type="radio" id="panel-3-hide" name="panel-3">
+                  <label for="panel-3-hide" title="Hide"></label>
+                  <p class="text-12">Hide</p>
+                </div>
+              </div>
+
+              <div class="setting-item d-flex justify-content-between align-items-center my-2" data-target="#panel-4">
+                <div>
+                  <p class="text-black">Smart Chat 4</p>
+                </div>
+                <div class="toggle-circle">
+                  <input type="radio" id="panel-4-show" name="panel-4" checked>
+                  <label for="panel-4-show" title="Show"></label>
+                  <p class="text-12">Show</p>
+
+                  <input type="radio" id="panel-4-hide" name="panel-4">
+                  <label for="panel-4-hide" title="Hide"></label>
+                  <p class="text-12">Hide</p>
+                </div>
+              </div>
+
+              <div class="setting-item d-flex justify-content-between align-items-center my-2" data-target="#panel-5">
+                <div>
+                  <p class="text-black">Smart Chat 5</p>
+                </div>
+                <div class="toggle-circle">
+                  <input type="radio" id="panel-5-show" name="panel-5" checked>
+                  <label for="panel-5-show" title="Show"></label>
+                  <p class="text-12">Show</p>
+
+                  <input type="radio" id="panel-5-hide" name="panel-5">
+                  <label for="panel-5-hide" title="Hide"></label>
+                  <p class="text-12">Hide</p>
+                </div>
+              </div>
+
+              <div class="setting-item d-flex justify-content-between align-items-center my-2" data-target="#panel-5">
+                <div>
+                  <p class="text-black">Smart Chat 6</p>
+                </div>
+                <div class="toggle-circle">
+                  <input type="radio" id="panel-6-show" name="panel-6" checked>
+                  <label for="panel-6-show" title="Show"></label>
+                  <p class="text-12">Show</p>
+
+                  <input type="radio" id="panel-6-hide" name="panel-6">
+                  <label for="panel-6-hide" title="Hide"></label>
+                  <p class="text-12">Hide</p>
+                </div>
+              </div>
+
+              <div class="setting-item d-flex justify-content-between align-items-center my-2" data-target="#panel-5">
+                <div>
+                  <p class="text-black">Smart Chat 7</p>
+                </div>
+                <div class="toggle-circle">
+                  <input type="radio" id="panel-7-show" name="panel-7" checked>
+                  <label for="panel-7-show" title="Show"></label>
+                  <p class="text-12">Show</p>
+
+                  <input type="radio" id="panel-7-hide" name="panel-7">
+                  <label for="panel-7-hide" title="Hide"></label>
+                  <p class="text-12">Hide</p>
+                </div>
+              </div>
+
+              <div class="setting-item d-flex justify-content-between align-items-center my-2" data-target="#panel-5">
+                <div>
+                  <p class="text-black">Smart Chat 8</p>
+                </div>
+                <div class="toggle-circle">
+                  <input type="radio" id="panel-8-show" name="panel-8" checked>
+                  <label for="panel-8-show" title="Show"></label>
+                  <p class="text-12">Show</p>
+
+                  <input type="radio" id="panel-8-hide" name="panel-8">
+                  <label for="panel-8-hide" title="Hide"></label>
+                  <p class="text-12">Hide</p>
+                </div>
+              </div>
+
+              <div class="setting-item d-flex justify-content-between align-items-center my-2" data-target="#panel-5">
+                <div>
+                  <p class="text-black">Smart Chat 9</p>
+                </div>
+                <div class="toggle-circle">
+                  <input type="radio" id="panel-9-show" name="panel-9" checked>
+                  <label for="panel-9-show" title="Show"></label>
+                  <p class="text-12">Show</p>
+
+                  <input type="radio" id="panel-9-hide" name="panel-9">
+                  <label for="panel-9-hide" title="Hide"></label>
+                  <p class="text-12">Hide</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="mb-0 mt-3">Global Font Size</p>
+              <div class="btn-font-size-section btn-group btn-group-sm btn-group-toggle my-2 w-100"
+                data-toggle="buttons">
+                <label class="btn btn-default btn-sm waves-effect waves-themed" data-action="toggle-swap"
+                  data-class="root-text-sm" data-target="html">
+                  <input type="radio" name="changeFrontSize"> SM
+                </label>
+                <label class="btn btn-default btn-sm waves-effect waves-themed active" data-action="toggle-swap"
+                  data-class="root-text" data-target="html">
+                  <input type="radio" name="changeFrontSize" checked=""> MD
+                </label>
+                <label class="btn btn-default btn-sm waves-effect waves-themed" data-action="toggle-swap"
+                  data-class="root-text-lg" data-target="html">
+                  <input type="radio" name="changeFrontSize"> LG
+                </label>
+                <label class="btn btn-default btn-sm waves-effect waves-themed" data-action="toggle-swap"
+                  data-class="root-text-xl" data-target="html">
+                  <input type="radio" name="changeFrontSize"> XL
+                </label>
+              </div>
+            </div>
+
+          </div>
+          <div class="reset-button-section d-flex justify-content-center gap-2 p-2">
+            <button class="btn" type="button" onclick="saveSettings()">Save Settings</button>
+            <button id="resetPositionBtn" class="btn">Reset Position</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- graph cart start -->
+  <script>
+    function getLast12Months(startMonth, startYear) {
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      let labels = [];
+      let month = startMonth; // 0-indexed
+      let year = startYear;
+
+      for (let i = 0; i < 12; i++) {
+        labels.push(`${months[month]} ${year.toString().slice(-2)}`); // e.g., Sep 25
+        month--;
+        if (month < 0) {
+          month = 11;
+          year--;
+        }
+      }
+
+      return labels;
+    }
+
+    const labels = getLast12Months(8, 2025);
+
+    const dataValues = [20, 10, 50, 35, 70, 50, 30, 15, 30, 55, 35, 10];
+
+    const ctx = document.getElementById('myChart').getContext('2d');
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: 'Monthly Case register',
+            data: dataValues,
+            backgroundColor: '#8a75aa',
+            borderRadius: 3,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false, },
+          tooltip: { enabled: true },
+          datalabels: {
+            color: 'white',
+            anchor: 'end',
+            align: 'start',
+            font: { weight: 'bold', size: 12 }
+          }
+        },
+        scales: {
+          y: { beginAtZero: true }
+        }
+      },
+      plugins: [ChartDataLabels]
+    });
+  </script>
+
+  <!-- chart 2 -->
+  <script>
+    const chartCircle = document.getElementById('donutChart').getContext('2d');
+
+    new Chart(chartCircle, {
+      type: 'doughnut',
+      data: {
+        labels: [
+          'Current Usage',
+          'Net Usage',
+          'Users blocked',
+          'Custom cases',
+          'Test logs',
+          'Uptime records'
+        ],
+        datasets: [{
+          data: [75, 30, 45, 15, 25, 20],
+          backgroundColor: [
+            '#8a75aa',
+            '#2196f3',
+            '#fbc02d',
+            '#ec407a',
+            '#26a69a',
+            '#616161'
+          ],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        cutout: '65%',
+        plugins: {
+          legend: { display: false },
+          datalabels: {
+            color: '#fff',
+            font: {
+              size: 12
+            },
+            formatter: (value, ctx) => {
+              let sum = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+              let percentage = (value * 100 / sum).toFixed(0); // whole number
+              return percentage + "%"; // show like 10%, 20%
+            }
+          }
+        }
+      },
+      plugins: [ChartDataLabels]
+    });
+  </script>
+  <!-- graph cart end -->
+
+  <script>
+    // Find the nearest panel/card body for the clicked button
+    function getSectionFromButton(button) {
+      const panel = button.closest(".card");
+      // prefer chart/table sections if exist
+      const graph = panel.querySelector(".cart-section");
+      const table = panel.querySelector(".table-section");
+      if (graph && graph.style.display !== "none") return graph;
+      if (table && table.style.display !== "none") return table;
+      // fallback: full card body
+      return panel.querySelector(".card-body, .collapse");
+    }
+
+    // Download as Image
+    document.querySelectorAll(".download-image").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.preventDefault();
+        const section = getSectionFromButton(btn);
+        html2canvas(section).then(canvas => {
+          const link = document.createElement("a");
+          link.download = "section.png";
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+        });
+      });
+    });
+
+    // Download as PDF
+    document.querySelectorAll(".download-pdf").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.preventDefault();
+        const section = getSectionFromButton(btn);
+        html2canvas(section).then(canvas => {
+          const imgData = canvas.toDataURL("image/png");
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF("p", "mm", "a4");
+
+          const pageWidth = pdf.internal.pageSize.getWidth();
+          const imgWidth = pageWidth - 20; // padding
+          const imgHeight = canvas.height * imgWidth / canvas.width;
+
+          pdf.addImage(imgData, "PNG", 10, 10, imgWidth, imgHeight);
+          pdf.save("section.pdf");
+        });
+      });
+    });
+
+    // Copy section
+    document.querySelectorAll(".copy-section").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.preventDefault();
+        const section = getSectionFromButton(btn);
+        html2canvas(section).then(canvas => {
+          canvas.toBlob(blob => {
+            const item = new ClipboardItem({ "image/png": blob });
+            navigator.clipboard.write([item]).then(() => {
+              alert("Section copied to clipboard!");
+            });
+          });
+        });
+      });
+    });
+  </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // --- Initialize tooltips ---
+      document.querySelectorAll('[title]').forEach(function (el) {
+        new bootstrap.Tooltip(el, { trigger: 'hover' });
+      });
+
+      const dashboard = document.getElementById('dashboard');
+
+      // --- Store original order ---
+      const originalOrder = Array.from(dashboard.querySelectorAll('.sortable-grid .card')).map(card => card.id);
+
+      // --- Store original show/hide defaults ---
+      const defaultShowHide = {};
+      document.querySelectorAll(".setting-item").forEach(setting => {
+        const targetSelector = setting.getAttribute("data-target");
+        const showRadio = setting.querySelector(`input[id$="-show"]`);
+        const hideRadio = setting.querySelector(`input[id$="-hide"]`);
+        if (showRadio?.checked) defaultShowHide[targetSelector] = "show";
+        if (hideRadio?.checked) defaultShowHide[targetSelector] = "hide";
+      });
+
+      // --- Default font class ---
+      const defaultFontClass = "root-text"; // MD default
+
+      // --- Restore saved panel order ---
+      const savedOrder = JSON.parse(localStorage.getItem('dashboardOrder'));
+      if (savedOrder) {
+        savedOrder.forEach(id => {
+          const panel = document.getElementById(id);
+          if (panel) dashboard.appendChild(panel.parentElement);
+        });
+      }
+
+      // --- Initialize SortableJS ---
+      new Sortable(dashboard, {
+        animation: 200,
+        handle: '.card-header',
+        ghostClass: 'bg-light',
+        swapThreshold: 0.65,
+        onEnd: function () {
+          const order = Array.from(dashboard.querySelectorAll('.sortable-grid .card')).map(card => card.id);
+          localStorage.setItem('dashboardOrder', JSON.stringify(order));
+        }
+      });
+
+      // --- Show/Hide panels with persistence ---
+      document.querySelectorAll(".setting-item").forEach(setting => {
+        const targetSelector = setting.getAttribute("data-target");
+        const panelCard = document.querySelector(targetSelector);
+        if (!panelCard) return;
+
+        const panelColumn = panelCard.closest(".drag-drop-section.sortable-grid");
+        if (!panelColumn) return;
+
+        const radios = setting.querySelectorAll("input[type=radio]");
+
+        // --- Restore saved state ---
+        const savedState = localStorage.getItem(targetSelector);
+        if (savedState === "hide") {
+          panelColumn.style.display = "none";
+          const hideRadio = setting.querySelector(`input[id$="-hide"]`);
+          if (hideRadio) hideRadio.checked = true;
+        } else {
+          panelColumn.style.display = "";
+          const showRadio = setting.querySelector(`input[id$="-show"]`);
+          if (showRadio) showRadio.checked = true;
+        }
+
+        // --- Listen for radio changes ---
+        radios.forEach(radio => {
+          radio.addEventListener("change", () => {
+            if (radio.id.includes("show")) {
+              panelColumn.style.display = "";
+              localStorage.setItem(targetSelector, "show");
+            } else {
+              panelColumn.style.display = "none";
+              localStorage.setItem(targetSelector, "hide");
+            }
+          });
+        });
+      });
+
+      // --- Font size toggle ---
+      document.querySelectorAll('[data-action="toggle-swap"]').forEach(label => {
+        label.addEventListener('click', () => {
+          const target = document.querySelector(label.dataset.target);
+          const newClass = label.dataset.class;
+
+          // Remove old font classes
+          target.classList.remove('root-text-sm', 'root-text', 'root-text-lg', 'root-text-xl');
+          // Add new one
+          target.classList.add(newClass);
+
+          // Update active button
+          document.querySelectorAll('[data-action="toggle-swap"]').forEach(btn =>
+            btn.classList.remove('active')
+          );
+          label.classList.add('active');
+
+          // Save in localStorage
+          localStorage.setItem("fontSize", newClass);
+        });
+      });
+
+      // --- Restore saved font size ---
+      const savedFont = localStorage.getItem("fontSize");
+      if (savedFont) {
+        const target = document.querySelector("html");
+        target.classList.remove('root-text-sm', 'root-text', 'root-text-lg', 'root-text-xl');
+        target.classList.add(savedFont);
+
+        document.querySelectorAll('[data-action="toggle-swap"]').forEach(btn => {
+          btn.classList.remove('active');
+          if (btn.dataset.class === savedFont) btn.classList.add('active');
+        });
+      }
+
+      // --- Reset Button (positions + show/hide + font) ---
+      const resetBtn = document.getElementById('resetPositionBtn');
+      resetBtn.addEventListener('click', () => {
+        // Reset position
+        originalOrder.forEach(id => {
+          const card = document.getElementById(id);
+          if (card) dashboard.appendChild(card.parentElement);
+        });
+        localStorage.setItem('dashboardOrder', JSON.stringify(originalOrder));
+
+        // Reset ALL panels to Show
+        document.querySelectorAll(".setting-item").forEach(setting => {
+          const targetSelector = setting.getAttribute("data-target");
+          const panelCard = document.querySelector(targetSelector);
+          if (!panelCard) return;
+
+          const panelColumn = panelCard.closest(".drag-drop-section.sortable-grid");
+          if (!panelColumn) return;
+
+          // Show the panel
+          panelColumn.style.display = "";
+          localStorage.setItem(targetSelector, "show");
+
+          // Select "Show" radio
+          const showRadio = setting.querySelector(`input[id$="-show"]`);
+          if (showRadio) showRadio.checked = true;
+        });
+
+
+        // Reset show/hide
+        Object.keys(defaultShowHide).forEach(selector => {
+          const state = defaultShowHide[selector];
+          const panelCard = document.querySelector(selector);
+          if (!panelCard) return;
+          const panelColumn = panelCard.closest(".drag-drop-section.sortable-grid");
+          if (!panelColumn) return;
+
+          if (state === "hide") {
+            panelColumn.style.display = "none";
+            const hideRadio = document.querySelector(`${selector}-hide`);
+            if (hideRadio) hideRadio.checked = true;
+          } else {
+            panelColumn.style.display = "";
+            const showRadio = document.querySelector(`${selector}-show`);
+            if (showRadio) showRadio.checked = true;
+          }
+          localStorage.setItem(selector, state);
+        });
+
+        // Reset font size
+        const html = document.querySelector("html");
+        html.classList.remove('root-text-sm', 'root-text', 'root-text-lg', 'root-text-xl');
+        html.classList.add(defaultFontClass);
+        localStorage.setItem("fontSize", defaultFontClass);
+
+        document.querySelectorAll('[data-action="toggle-swap"]').forEach(btn => {
+          btn.classList.remove('active');
+          if (btn.dataset.class === defaultFontClass) btn.classList.add('active');
+        });
+      });
+
+      // --- 3 dot button effect ---
+      document.querySelectorAll('.btn-effect').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.classList.remove('flash', 'bubble');
+          void btn.offsetWidth;
+          btn.classList.add('flash', 'bubble');
+          setTimeout(() => btn.classList.remove('flash'), 400);
+        });
+      });
+
+      // --- Graph and table toggle ---
+      const btnGraph = document.getElementById('btnGraph');
+      const btnTable = document.getElementById('btnTable');
+      const graphSection = document.getElementById('graphSection');
+      const tableSection = document.getElementById('tableSection');
+
+      if (btnGraph && btnTable && graphSection && tableSection) {
+        btnGraph.addEventListener('click', () => {
+          graphSection.style.display = 'block';
+          tableSection.style.display = 'none';
+
+          btnGraph.classList.add('active');
+          btnTable.classList.remove('active');
+        });
+
+        btnTable.addEventListener('click', () => {
+          tableSection.style.display = 'block';
+          graphSection.style.display = 'none';
+
+          btnTable.classList.add('active');
+          btnGraph.classList.remove('active');
+        });
+      }
+    });
+  </script>
+
+
+</body>
+
+</html>
