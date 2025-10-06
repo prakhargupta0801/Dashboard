@@ -705,13 +705,15 @@
         .world-map-section {
           position: relative;
           background-color: #eefcfd;
+          border: 1px solid #cfcfcf;
+          border-radius: 4px;
         }
 
         .world-map-section svg {
           width: 100% !important;
           height: 100% !important;
-          max-height: 450px;
-          min-height: 450px;
+          max-height: 445px;
+          min-height: 445px;
         }
 
         .world-map-section .jvectormap-zoomin,
@@ -784,9 +786,9 @@
 
           <!-- Body -->
           <div id="chatBody2" class="collapse show py-2 px-3">
-            <div class="row align-items-center justify-content-center" style="height: 450px; overflow: auto;">
+            <div class="row align-items-center justify-content-center px-1" style="height: 450px; overflow: auto;">
               <!-- jQuery -->
-              <div id="world-map" class="w-100 world-map-section" style="height: 450px;"></div>
+              <div id="world-map" class="w-100 world-map-section" style="height: 445px;"></div>
 
               <script>
                 $(function () {
@@ -807,7 +809,7 @@
                     map: 'world_mill',
                     backgroundColor: 'transparent',
                     zoomOnScroll: false,
-                    panOnDrag: false,
+                    panOnDrag: true,
                     regionStyle: {
                       initial: { fill: '#e0e0e0' },
                       hover: { fill: '#a0a0a0' }
@@ -1759,6 +1761,27 @@
     </div>
   </div>
 
+  <!-- Confirmation Modal -->
+  <!-- Reset Confirmation Modal -->
+  <div class="modal fade" id="resetConfirmModal" tabindex="-1" aria-labelledby="resetConfirmModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow-lg border-0" style="border-radius: 8px; overflow: hidden;">
+        <div class="modal-header bg-danger text-white p-3">
+          <h5 class="modal-title" id="resetConfirmModalLabel">Confirm Reset</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center">
+          <p class="fs-6 mb-0">Are you sure you want to reset all dashboard settings to default?</p>
+        </div>
+        <div class="modal-footer justify-content-center">
+          <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" id="confirmResetBtn" class="btn px-4 text-white" style="background-color: #8a75aa;">Yes, Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- graph cart start -->
   <script>
     function getLast12Months(startMonth, startYear) {
@@ -2054,8 +2077,21 @@
 
       // --- Reset Button (positions + show/hide + font) ---
       const resetBtn = document.getElementById('resetPositionBtn');
+      const confirmResetBtn = document.getElementById('confirmResetBtn');
+
+      // Bootstrap modal instance
+      const resetModal = new bootstrap.Modal(document.getElementById('resetConfirmModal'));
+
       resetBtn.addEventListener('click', () => {
-        // Reset position
+        // Show confirmation modal
+        resetModal.show();
+      });
+
+      confirmResetBtn.addEventListener('click', () => {
+        // Run reset logic after confirmation
+        resetModal.hide();
+
+        // ===== Your Reset Logic =====
         originalOrder.forEach(id => {
           const card = document.getElementById(id);
           if (card) dashboard.appendChild(card.parentElement);
@@ -2071,15 +2107,12 @@
           const panelColumn = panelCard.closest(".drag-drop-section.sortable-grid");
           if (!panelColumn) return;
 
-          // Show the panel
           panelColumn.style.display = "";
           localStorage.setItem(targetSelector, "show");
 
-          // Select "Show" radio
           const showRadio = setting.querySelector(`input[id$="-show"]`);
           if (showRadio) showRadio.checked = true;
         });
-
 
         // Reset show/hide
         Object.keys(defaultShowHide).forEach(selector => {
@@ -2112,6 +2145,7 @@
           if (btn.dataset.class === defaultFontClass) btn.classList.add('active');
         });
       });
+
 
       // --- 3 dot button effect ---
       document.querySelectorAll('.btn-effect').forEach(btn => {
