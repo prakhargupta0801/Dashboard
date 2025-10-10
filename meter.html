@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smooth Half Circle Speedometer (On Scroll)</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ===== Global Reset ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ===== Body Styling ===== */
+        body {
+            width: 100%;
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+
+        .gauge {
+            width: 350px;
+            height: 200px;
+            position: relative;
+        }
+
+        .needle {
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            width: 3px;
+            height: 160px;
+            background: #1e293b;
+            transform-origin: 50% 100%;
+            transform: translateX(-50%) rotate(-90deg);
+            transition: transform 0.3s ease-out;
+        }
+
+        .needle-base {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #1e293b;
+            z-index: 10;
+        }
+
+        .arc-bg {
+            opacity: 0.15;
+        }
+
+        .value {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        /* Smooth animation curve for rotation */
+        @keyframes smooth-rotate {
+            from {
+                transform: translateX(-50%) rotate(-90deg);
+            }
+
+            to {
+                transform: translateX(-50%) rotate(var(--end-angle));
+            }
+        }
+
+        
+    </style>
+</head>
+
+<body>
+
+    <div class="h-[80vh]"></div>
+    <div class="flex justify-center items-center flex-col w-100 h-full" style="width: 100%; height: 100vh;">
+
+        <!-- Spacer to make scroll effect -->
+        <!-- Smooth Speedometer -->
+        <div class="p-4 bg-white rounded-3xl shadow-lg">
+            <div class="gauge" data-target="70" data-duration="2000">
+                <svg viewBox="0 0 200 100" class="w-full h-full">
+                    <defs>
+                        <linearGradient id="multiGradient" x1="0" x2="1" y1="0" y2="0">
+                            <stop offset="0%" stop-color="#ef4444" />
+                            <stop offset="50%" stop-color="#f59e0b" />
+                            <stop offset="100%" stop-color="#10b981" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Background arc -->
+                    <path d="M10,100 A90,90 0 0,1 190,100" fill="none" stroke="#e2e8f0" stroke-width="18"
+                        class="arc-bg" />
+                    <!-- Foreground arc -->
+                    <path id="arc" d="M10,100 A90,90 0 0,1 190,100" fill="none" stroke="url(#multiGradient)"
+                        stroke-width="20" stroke-linecap="square" stroke-dasharray="0"
+                        stroke-dashoffset="0" />
+                </svg>
+
+                <!-- Needle -->
+                <div class="needle" style="background-color: #000000;"></div>
+                <div class="needle-base" style="background-color: #000000;"></div>
+            </div>
+
+            <div class="value">
+                <div class="text-3xl font-extrabold text-slate-900" id="speedValue">0</div>
+                <div class="text-slate-500 text-sm">Speed Meter</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const gauge = document.querySelector('.gauge');
+        const needle = gauge.querySelector('.needle');
+        const arc = gauge.querySelector('#arc');
+        const valueDisplay = document.getElementById('speedValue');
+        const target = parseFloat(gauge.dataset.target) || 80;
+        const duration = parseInt(gauge.dataset.duration) || 2000;
+
+        // Map value 0–100 to angle -90 to 90
+        const valueToAngle = v => (-90 + (v / 100) * 180);
+
+        const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+
+        // Animate the gauge
+        async function animateGauge() {
+            const start = performance.now();
+
+            function step(now) {
+                const elapsed = now - start;
+                const t = Math.min(1, elapsed / duration);
+                const eased = easeOutCubic(t);
+                const val = eased * target;
+
+                const angle = valueToAngle(val);
+                needle.style.transform = `translateX(-50%) rotate(${angle}deg)`;
+                valueDisplay.textContent = Math.round(val);
+
+                const total = 282.743; // arc length
+                arc.style.strokeDashoffset = total * (1 - val / 100);
+
+                if (t < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    fluctuation(target);
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        // Smooth fluctuation after reaching target
+        function fluctuation(target) {
+            const baseAngle = valueToAngle(target);
+            let amplitude = 10;
+            const damping = 0.8;
+            let direction = 1;
+            let count = 0;
+            const maxCount = 20;
+
+            function swing() {
+                const currentAngle = baseAngle + direction * amplitude;
+                needle.style.transform = `translateX(-50%) rotate(${currentAngle}deg)`;
+                direction *= -1;
+                amplitude *= damping;
+                count++;
+
+                if (count < maxCount) {
+                    setTimeout(swing, 150);
+                } else {
+                    needle.style.transform = `translateX(-50%) rotate(${baseAngle}deg)`;
+                }
+            }
+
+            setTimeout(swing, 100);
+        }
+
+        // On-scroll trigger using IntersectionObserver
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                    entry.target.classList.add('animated');
+                    animateGauge();
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(gauge);
+    </script>
+
+</body>
+
+</html>

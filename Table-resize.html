@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fixed Resizable Table (Perfect Shrink & Scroll)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #ccc;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      table-layout: fixed;
+    }
+
+    th,
+    td {
+      border: 1px solid #333;
+      padding: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      position: relative;
+      min-width: 50px;
+    }
+
+    th {
+      background: #f4f4f4;
+    }
+
+    .resizer {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 6px;
+      height: 100%;
+      cursor: col-resize;
+      user-select: none;
+    }
+
+    th:hover .resizer {
+      background: #aaa;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="table-container">
+    <table id="myTable">
+      <thead>
+        <tr>
+          <th style="width:150px;">Column 1<div class="resizer"></div>
+          </th>
+          <th style="width:150px;">Column 2<div class="resizer"></div>
+          </th>
+          <th style="width:150px;">Column 3<div class="resizer"></div>
+          </th>
+          <th style="width:150px;">Column 4<div class="resizer"></div>
+          </th>
+          <th style="width:150px;">Column 5<div class="resizer"></div>
+          </th>
+          <th style="width:150px;">Column 6<div class="resizer"></div>
+          </th>
+          <th style="width:150px;">Column 7<div class="resizer"></div>
+          </th>
+          <th style="width:150px;">Column 8<div class="resizer"></div>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>This is a very long data in column 1 that should truncate when small</td>
+          <td>Long text for column 2 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+        <tr>
+          <td>Short text</td>
+          <td>Some more data here</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Another long text for column 3 example</td>
+          <td>Even more text in column 3</td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const table = document.getElementById('myTable');
+    const cols = table.querySelectorAll('th');
+
+    cols.forEach(th => {
+      const resizer = th.querySelector('.resizer');
+      let startX, startWidth;
+
+      resizer.addEventListener('mousedown', (e) => {
+        startX = e.pageX;
+        startWidth = th.offsetWidth;
+
+        const onMouseMove = (e) => {
+          const newWidth = startWidth + (e.pageX - startX);
+          if (newWidth > 40) { // minimum width
+            th.style.width = newWidth + 'px';
+          }
+        };
+
+        const onMouseUp = () => {
+          document.removeEventListener('mousemove', onMouseMove);
+          document.removeEventListener('mouseup', onMouseUp);
+        };
+
+        document.addEventListener('mousemove', onMouseMove);
+        document.addEventListener('mouseup', onMouseUp);
+      });
+    });
+  </script>
+
+</body>
+
+</html>

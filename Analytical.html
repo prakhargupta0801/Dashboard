@@ -453,6 +453,43 @@
       font-weight: 600;
       font-size: 14px !important;
     }
+
+    .world-map-section {
+      position: relative;
+      background-color: #eefcfd;
+      border: 1px solid #cfcfcf;
+      border-radius: 4px;
+    }
+
+    .world-map-section svg {
+      width: 100% !important;
+      height: 100% !important;
+      max-height: 445px;
+      min-height: 445px;
+    }
+
+    .world-map-section .jvectormap-zoomin,
+    .world-map-section .jvectormap-zoomout {
+      position: absolute;
+      top: 10px;
+      width: 30px;
+      height: 30px;
+      background-color: rgb(216, 216, 216);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000000;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: normal;
+      border-radius: 4px;
+      border: 1px solid #999;
+      cursor: pointer;
+    }
+
+    .world-map-section .jvectormap-zoomout {
+      top: 50px;
+    }
   </style>
 
   <!-- Settings Modal -->
@@ -701,45 +738,6 @@
         </div>
       </div>
 
-      <style>
-        .world-map-section {
-          position: relative;
-          background-color: #eefcfd;
-          border: 1px solid #cfcfcf;
-          border-radius: 4px;
-        }
-
-        .world-map-section svg {
-          width: 100% !important;
-          height: 100% !important;
-          max-height: 445px;
-          min-height: 445px;
-        }
-
-        .world-map-section .jvectormap-zoomin,
-        .world-map-section .jvectormap-zoomout {
-          position: absolute;
-          top: 10px;
-          width: 30px;
-          height: 30px;
-          background-color: rgb(216, 216, 216);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          color: #000000;
-          font-size: 18px;
-          font-weight: 700;
-          line-height: normal;
-          border-radius: 4px;
-          border: 1px solid #999;
-          cursor: pointer;
-        }
-
-        .world-map-section .jvectormap-zoomout {
-          top: 50px;
-        }
-      </style>
-
       <div class="drag-drop-section col-lg-12 sortable-grid">
         <div id="panel-0" class="card shadow-sm" style="position: relative;">
           <!-- Header -->
@@ -831,14 +829,10 @@
                 });
               </script>
 
-
             </div>
-
           </div>
-
         </div>
       </div>
-
 
       <div class="drag-drop-section col-lg-4 sortable-grid">
         <div id="panel-1" class="card shadow-sm" style="position: relative;">
@@ -1434,7 +1428,7 @@
 
           <!-- Body -->
           <div id="chatBody7" class="collapse show py-2 px-3">
-            <div class="">
+            <div class="" style="height: 300px;">
               <canvas id="quarterChart"></canvas>
             </div>
 
@@ -1507,18 +1501,8 @@
           </div>
 
           <!-- Body -->
-          <div id="chatBody8" class="collapse show">
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
+          <div id="chatBody8" class="collapse show py-2 px-3">
+            <div style="height: 300px;"></div>
           </div>
         </div>
       </div>
@@ -1539,7 +1523,6 @@
                 type="button" title="Close Panel">
               </button>
 
-
               <div class="dropdown ms-2">
                 <button class="btn btn-sm btn-light" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown"
                   aria-expanded="false">
@@ -1558,18 +1541,8 @@
           </div>
 
           <!-- Body -->
-          <div id="chatBody9" class="collapse show">
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
+          <div id="chatBody9" class="collapse show py-2 px-3">
+            <div style="height: 300px;"></div>
           </div>
         </div>
       </div>
@@ -1762,7 +1735,6 @@
   </div>
 
   <!-- Confirmation Modal -->
-  <!-- Reset Confirmation Modal -->
   <div class="modal fade" id="resetConfirmModal" tabindex="-1" aria-labelledby="resetConfirmModalLabel"
     aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -1776,7 +1748,8 @@
         </div>
         <div class="modal-footer justify-content-center">
           <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancel</button>
-          <button type="button" id="confirmResetBtn" class="btn px-4 text-white" style="background-color: #8a75aa;">Yes, Reset</button>
+          <button type="button" id="confirmResetBtn" class="btn px-4 text-white" style="background-color: #8a75aa;">Yes,
+            Reset</button>
         </div>
       </div>
     </div>
@@ -2182,7 +2155,6 @@
       }
     });
   </script>
-
 
 </body>
 
